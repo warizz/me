@@ -18,7 +18,7 @@
     "tsc": "turbo run tsc"
   },
   "devDependencies": {
-    "oxfmt": "0.79.0",
+    "oxfmt": "0.80.0",
     "oxlint": "1.94.0",
     "oxlint-tsgolint": "7.0.2008",
     "turbo": "2.11.13"
