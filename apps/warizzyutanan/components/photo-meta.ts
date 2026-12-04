@@ -1286,6 +1286,13 @@ const photoMeta: Record<
     sizes:
       "(min-width: 1024px) 642px, (min-width: 768px) 688px, calc(100vw - 72px)",
   },
+  "/posts/2026-1127-somerville.webp": {
+    w: 616,
+    h: 353,
+    srcset: "/posts/2026-1127-somerville.webp 616w",
+    sizes:
+      "(min-width: 1024px) 524px, (min-width: 768px) 688px, calc(100vw - 72px)",
+  },
   "/posts/2026-1128-spiderman-brand-new-day.webp": {
     w: 1280,
     h: 1920,

@@ -1,6 +1,6 @@
 "use client";
 
-import { Trophy } from "lucide-react";
+import { CircleCheck, Trophy } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -12,6 +12,7 @@ export interface GameRow {
   image: string;
   href?: string;
   platinum: boolean;
+  completion: boolean;
   dateLabel: string;
   rating: unknown;
   sortDate: string;
@@ -68,7 +69,9 @@ export default function GamesViews({
                     className={`relative aspect-video w-full overflow-hidden ${
                       game.platinum
                         ? "border-2 border-[#c0c8d0]"
-                        : "border border-black/10 dark:border-white/10"
+                        : game.completion
+                          ? "border-2 border-[#16a34a]"
+                          : "border border-black/10 dark:border-white/10"
                     }`}
                   >
                     {game.image ? (
@@ -87,6 +90,10 @@ export default function GamesViews({
                         </span>
                         <span className="plat-sweep pointer-events-none absolute inset-0" />
                       </>
+                    ) : game.completion ? (
+                      <span className="absolute top-2 right-2 rounded-full bg-black/70 p-1 text-green-400">
+                        <CircleCheck size={14} aria-label="100% achievements" />
+                      </span>
                     ) : null}
                   </div>
                   <div className="mt-1 flex items-baseline justify-between gap-2">
@@ -129,6 +136,7 @@ export default function GamesViews({
                     <span className="flex-1 truncate">{game.title}</span>
                   )}
                   {game.platinum ? <span aria-hidden>🏆</span> : null}
+                  {game.completion ? <span aria-hidden>✅</span> : null}
                   <span className="text-xs text-black/60 dark:text-white/60">
                     {game.dateLabel}
                   </span>

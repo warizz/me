@@ -2,7 +2,7 @@
 title: "The Platform 8"
 date: "2026-05-17"
 rating: 0
-platinum: true
+completion: true
 publish: true
 tags:
   - game
