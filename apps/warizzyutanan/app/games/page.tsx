@@ -25,6 +25,7 @@ export default async function Page() {
         title: fmString(data.title) || id,
         rating: data.rating,
         platinum: data.platinum === true,
+        completion: data.completion === true,
         image: /!\[[^\]]*\]\((\/posts\/[^)]+)\)/.exec(markdownString)?.[1],
         isPublished: !!data.publish,
       };
@@ -50,6 +51,7 @@ export default async function Page() {
       image: string;
       href?: string;
       platinum: boolean;
+      completion: boolean;
       dateLabel: string;
       rating: unknown;
       sortDate: string;
@@ -65,6 +67,7 @@ export default async function Page() {
       image: post.image ?? "",
       href: `/posts/${post.id}`,
       platinum: post.platinum,
+      completion: post.completion,
       dateLabel: dateLabel(post.date),
       rating: post.rating,
       sortDate: post.date,
@@ -77,6 +80,7 @@ export default async function Page() {
       title: game.title,
       image: game.slug ? `/posts/games/${game.slug}.webp` : "",
       platinum: game.earned_platinum_trophy === "TRUE",
+      completion: false,
       dateLabel: dateLabel(game.finished_at),
       rating: game.rating,
       sortDate: game.finished_at,
