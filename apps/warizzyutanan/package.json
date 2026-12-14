@@ -20,7 +20,7 @@
     "tsc": "tsc"
   },
   "dependencies": {
-    "@types/lodash": "4.17.27",
+    "@types/lodash": "4.17.28",
     "browser-image-compression": "2.0.2",
     "clsx": "2.1.1",
     "csv-parse": "7.0.3",
@@ -28,20 +28,20 @@
     "gray-matter": "4.0.3",
     "leaflet": "1.9.4",
     "lodash": "4.18.1",
-    "lucide-react": "1.81.0",
-    "next": "16.4.6",
+    "lucide-react": "1.88.0",
+    "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-markdown": "10.1.0",
     "react-syntax-highlighter": "16.1.2",
-    "recharts": "3.11.1",
+    "recharts": "3.11.3",
     "rehype-raw": "7.0.0",
     "remark-gfm": "4.0.1",
     "ts-node": "10.9.2",
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@next/bundle-analyzer": "16.4.6",
+    "@next/bundle-analyzer": "16.5.0",
     "@tailwindcss/postcss": "4.3.4",
     "@tailwindcss/typography": "0.5.20",
     "@types/leaflet": "1.9.23",
@@ -51,7 +51,7 @@
     "@types/react-syntax-highlighter": "15.5.13",
     "critters": "0.0.25",
     "oxfmt": "0.81.0",
-    "postcss": "8.5.33",
+    "postcss": "8.5.34",
     "tailwindcss": "4.3.4",
     "tsconfig": "workspace:*",
     "typescript": "5.9.3"

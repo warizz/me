@@ -1316,6 +1316,13 @@ const photoMeta: Record<
     sizes:
       "(min-width: 1024px) 200px, (min-width: 768px) 688px, calc(100vw - 72px)",
   },
+  "/posts/2026-1214-how-to-tell-when-we-will-die.webp": {
+    w: 334,
+    h: 500,
+    srcset: "/posts/2026-1214-how-to-tell-when-we-will-die.webp 334w",
+    sizes:
+      "(min-width: 1024px) 200px, (min-width: 768px) 688px, calc(100vw - 72px)",
+  },
   "/posts/how-to-live-like-your-cat-thai-cover.webp": {
     w: 600,
     h: 871,
