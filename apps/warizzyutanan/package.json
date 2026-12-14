@@ -20,7 +20,7 @@
     "tsc": "tsc"
   },
   "dependencies": {
-    "@types/lodash": "4.17.27",
+    "@types/lodash": "4.17.28",
     "browser-image-compression": "2.0.2",
     "clsx": "2.1.1",
     "csv-parse": "7.0.3",
