@@ -1308,6 +1308,14 @@ const photoMeta: Record<
     sizes:
       "(min-width: 1024px) 642px, (min-width: 768px) 688px, calc(100vw - 72px)",
   },
+  "/posts/2026-1212-edgerunners-2.webp": {
+    w: 935,
+    h: 1402,
+    srcset:
+      "/posts/2026-1212-edgerunners-2.640w.webp 640w, /posts/2026-1212-edgerunners-2.webp 935w",
+    sizes:
+      "(min-width: 1024px) 200px, (min-width: 768px) 688px, calc(100vw - 72px)",
+  },
   "/posts/how-to-live-like-your-cat-thai-cover.webp": {
     w: 600,
     h: 871,
