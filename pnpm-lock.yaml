@@ -37,8 +37,8 @@ importers:
         version: 2.11.13
     optionalDependencies:
       '@next/swc-linux-x64-gnu':
-        specifier: 16.4.6
-        version: 16.4.6
+        specifier: 16.5.0
+        version: 16.5.0
       '@next/swc-linux-x64-musl':
         specifier: 16.4.6
         version: 16.4.6
