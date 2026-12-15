@@ -25,6 +25,9 @@ export default function parseToSitemap(DOMAIN: string, posts: IPost[]) {
        <loc>https://www.${DOMAIN}/thai-econ/</loc>
      </url>
      <url>
+       <loc>https://www.${DOMAIN}/daylight/</loc>
+     </url>
+     <url>
        <loc>https://www.${DOMAIN}/thai-econ/gdp/</loc>
      </url>
      ${posts
