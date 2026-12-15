@@ -27,6 +27,7 @@ const TOOLS = [
   { url: "/watermark", title: "watermark" },
   { url: "/compress", title: "compress images" },
   { url: "/thai-econ", title: "thai economy dashboard" },
+  { url: "/daylight", title: "daylight chart" },
 ];
 
 export default function Home() {
