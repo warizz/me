@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 
+import BalconyHeatmap from "../../components/BalconyHeatmap";
 import EconChart from "../../components/EconChart";
 import ToolsBar from "../../components/ToolsBar";
 
@@ -41,6 +42,7 @@ export default async function BalconyPage() {
           <ToolsBar
             breadcrumbs={[
               { text: "home", href: "/" },
+              { text: "temperature", href: "/balcony" },
               { text: "balcony", href: "/balcony" },
             ]}
           />
@@ -54,7 +56,7 @@ export default async function BalconyPage() {
               fontSize: 12,
             }}
           >
-            Aqara T1 sensor, hourly, last 7 days
+            Aqara T1 sensor, hourly
           </span>
         </h1>
         <p style={{ color: "var(--muted-foreground, #9a9a9a)", fontSize: 13 }}>
@@ -63,6 +65,9 @@ export default async function BalconyPage() {
           readings. Midday peaks above ~40°C are the sensor sitting in direct
           sun, not air temperature.
         </p>
+        <div style={{ border: "1px solid #262626", borderRadius: 8, padding: 14, marginBottom: 16 }}>
+          <BalconyHeatmap rows={rows} />
+        </div>
         <div
           style={{
             display: "grid",
@@ -86,8 +91,9 @@ export default async function BalconyPage() {
             marginTop: 16,
           }}
         >
-          Data fetched from Aqara cloud via their MCP API; refreshed manually.
-          Not live.
+          Heatmap year fills in as the hourly logger accumulates data. Charts
+          show the last 7 days from Aqara cloud via their MCP API; refreshed
+          manually. Not live.
         </p>
       </main>
     </div>
