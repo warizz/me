@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 
-import ToolsBar from "../../components/ToolsBar";
+import BlogLayout from "../../components/BlogLayout";
 
 export const metadata: Metadata = {
   title: "Temperature - Warizz",
@@ -11,22 +11,15 @@ export const metadata: Metadata = {
 
 export default function TempIndexPage() {
   return (
-    <>
-      <ToolsBar
-        className="mb-3 lg:mb-2"
-        breadcrumbs={[
-          { text: "home", href: "/" },
-          { text: "temperature", href: "/temperature" },
-        ]}
-      />
-      <div>
-        <h1>Temperature.</h1>
-        <ul>
-          <li>
-            <Link href="/temperature/balcony">balcony climate</Link>
-          </li>
-        </ul>
-      </div>
-    </>
+    <BlogLayout
+      breadcrumbs={[{ text: "temperature", href: "/temperature" }]}
+      h1="Temperature."
+    >
+      <ul>
+        <li>
+          <Link href="/temperature/balcony">balcony climate</Link>
+        </li>
+      </ul>
+    </BlogLayout>
   );
 }
