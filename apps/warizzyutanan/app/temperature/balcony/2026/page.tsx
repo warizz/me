@@ -1,7 +1,6 @@
 import { Metadata } from "next";
 
 import BalconyHeatmap from "../../../../components/BalconyHeatmap";
-import EconChart from "../../../../components/EconChart";
 import ToolsBar from "../../../../components/ToolsBar";
 
 import { parseBalconyCsv } from "../parseBalconyCsv";
@@ -19,21 +18,12 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function BalconyPage() {
   const rows = await parseBalconyCsv(csvPath);
 
-  const tempPts = rows
-    .filter((r) => r.temp != null)
-    .map((r) => [r.t.slice(5, 16).replace("T", " "), r.temp as number] as [
-      string,
-      number,
-    ]);
-  const humiPts = rows
-    .filter((r) => r.humi != null)
-    .map((r) => [r.t.slice(5, 16).replace("T", " "), r.humi as number] as [
-      string,
-      number,
-    ]);
-
-  const temps = tempPts.map(([, v]) => v);
-  const humis = humiPts.map(([, v]) => v);
+  const temps = rows
+    .map((r) => r.temp)
+    .filter((v): v is number => v != null);
+  const humis = rows
+    .map((r) => r.humi)
+    .filter((v): v is number => v != null);
 
   return (
     <div style={{ background: "#0d0d0d", minHeight: "100vh", color: "#e6e6e6" }}>
@@ -68,22 +58,6 @@ export default async function BalconyPage() {
         <div style={{ border: "1px solid #262626", borderRadius: 8, padding: 14, marginBottom: 16 }}>
           <BalconyHeatmap rows={rows} view={{ m: null, d: null }} />
         </div>
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(440px, 1fr))",
-            gap: 16,
-          }}
-        >
-          <div style={{ border: "1px solid #262626", borderRadius: 8, padding: 14 }}>
-            <div style={{ fontSize: 13, marginBottom: 8 }}>Temperature (°C)</div>
-            <EconChart vals={tempPts} color="#f87171" />
-          </div>
-          <div style={{ border: "1px solid #262626", borderRadius: 8, padding: 14 }}>
-            <div style={{ fontSize: 13, marginBottom: 8 }}>Humidity (% RH)</div>
-            <EconChart vals={humiPts} color="#60a5fa" />
-          </div>
-        </div>
         <p
           style={{
             color: "var(--muted-foreground, #9a9a9a)",
@@ -91,9 +65,8 @@ export default async function BalconyPage() {
             marginTop: 16,
           }}
         >
-          Heatmap year fills in as the hourly logger accumulates data. Charts
-          show the last 7 days from Aqara cloud via their MCP API; refreshed
-          manually. Not live.
+          Heatmap year fills in as the daily checkin accumulates data. Click a
+          day to see its hourly charts. Not live.
         </p>
       </main>
     </div>

@@ -27,15 +27,24 @@ export default async function BalconyDayPage({
   const Y = rows.length ? Number(rows[0]!.t.slice(0, 4)) : new Date().getFullYear();
   const view = viewFromSegments(month, day, Y);
 
-  const tempPts = rows
+  // only the selected day's hours feed the charts
+  const dayRows =
+    view.m != null && day
+      ? rows.filter((r) => {
+          const mo = Number(r.t.slice(5, 7)) - 1;
+          const dd = Number(r.t.slice(8, 10));
+          return mo === view.m && String(dd) === day;
+        })
+      : rows;
+  const tempPts = dayRows
     .filter((r) => r.temp != null)
-    .map((r) => [r.t.slice(5, 16).replace("T", " "), r.temp as number] as [
+    .map((r) => [r.t.slice(11, 16) || `${r.t.slice(11, 13)}:00`, r.temp as number] as [
       string,
       number,
     ]);
-  const humiPts = rows
+  const humiPts = dayRows
     .filter((r) => r.humi != null)
-    .map((r) => [r.t.slice(5, 16).replace("T", " "), r.humi as number] as [
+    .map((r) => [r.t.slice(11, 16) || `${r.t.slice(11, 13)}:00`, r.humi as number] as [
       string,
       number,
     ]);
