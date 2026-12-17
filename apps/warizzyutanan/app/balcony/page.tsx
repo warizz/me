@@ -66,7 +66,7 @@ export default async function BalconyPage() {
           sun, not air temperature.
         </p>
         <div style={{ border: "1px solid #262626", borderRadius: 8, padding: 14, marginBottom: 16 }}>
-          <BalconyHeatmap rows={rows} />
+          <BalconyHeatmap rows={rows} view={{ m: null, d: null }} />
         </div>
         <div
           style={{

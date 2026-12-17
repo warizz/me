@@ -1,6 +1,11 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState } from "react";
+
+import { dayNum, type BalconyView } from "./balconyView";
+
+export type { BalconyView };
 
 type Row = { t: string; temp: number | null; humi: number | null };
 
@@ -56,14 +61,6 @@ const HC = stops([
   [70, 110, 195],
 ]);
 
-// Daily mean with null-safe reduce
-function dayMean(rows: Row[], d: number, key: "temp" | "humi") {
-  const day = rows.filter((r) => dayIndex(r.t) === d);
-  const vals = day.map((r) => r[key]).filter((v): v is number => v != null);
-  if (!vals.length) return null;
-  return vals.reduce((a, b) => a + b, 0) / vals.length;
-}
-
 // day-of-year index from "YYYY-MM-DDTHH"
 function dayIndex(t: string) {
   const [date] = t.split("T");
@@ -73,13 +70,25 @@ function dayIndex(t: string) {
   );
 }
 
-export default function BalconyHeatmap({ rows }: { rows: Row[] }) {
+// Daily mean with null-safe reduce
+function dayMean(rows: Row[], d: number, key: "temp" | "humi") {
+  const day = rows.filter((r) => dayIndex(r.t) === d);
+  const vals = day.map((r) => r[key]).filter((v): v is number => v != null);
+  if (!vals.length) return null;
+  return vals.reduce((a, b) => a + b, 0) / vals.length;
+}
+
+export default function BalconyHeatmap({
+  rows,
+  view,
+}: {
+  rows: Row[];
+  view: { d: null | number; m: null | number };
+}) {
+  const router = useRouter();
   const [metric, setMetric] = useState<"t" | "h">("t");
-  const [scale, setScale] = useState<{
-    d: null | number;
-    m: null | number;
-  }>({ d: null, m: null });
   const [hover, setHover] = useState<string | null>(null);
+  const scale = view;
 
   if (!rows.length) return null;
 
@@ -116,17 +125,22 @@ export default function BalconyHeatmap({ rows }: { rows: Row[] }) {
   const fmtDay = (d: number) =>
     `${new Date(Y, 0, 1 + d).getDate()} ${MON[new Date(Y, 0, 1 + d).getMonth()]}`;
 
+  // URL navigation on drill-down
+  const goYear = () => router.push("/balcony");
+  const goMonth = (m: number) => router.push(`/balcony/${m + 1}`);
+  const goDay = (d: number) => {
+    const dt = new Date(Y, 0, 1 + d);
+    router.push(`/balcony/${dt.getMonth() + 1}/${dt.getDate()}`);
+  };
+
   // dynamic color range over visible days
   const visibleDays =
     scale.m == null
       ? Array.from({length: dayCount}, (_, i) => i)
       : scale.d == null
-        ? Array.from({length: new Date(Y, scale.m! + 1, 0).getDate()}, (_, i) =>
-            Math.floor(
-              (Number(new Date(Y, scale.m!, 1 + i)) -
-                Number(new Date(Y, 0, 1))) /
-                86400000,
-            ),
+        ? Array.from(
+            {length: new Date(Y, scale.m! + 1, 0).getDate()},
+            (_, i) => dayNum(scale.m!, i + 1, Y),
           )
         : [scale.d];
   const vals: number[] = [];
@@ -150,8 +164,9 @@ export default function BalconyHeatmap({ rows }: { rows: Row[] }) {
   });
 
   const monthMean = (m: number) => {
-    const dd = Array.from({length: new Date(Y, m + 1, 0).getDate()}, (_, i) =>
-      Math.floor((Number(new Date(Y, m, 1 + i)) - Number(new Date(Y, 0, 1))) / 86400000),
+    const dd = Array.from(
+      {length: new Date(Y, m + 1, 0).getDate()},
+      (_, i) => dayNum(m, i + 1, Y),
     );
     const vs = dd
       .map((d) => dayMean(rows, d, metric === "t" ? "temp" : "humi"))
@@ -169,16 +184,13 @@ export default function BalconyHeatmap({ rows }: { rows: Row[] }) {
         key={key}
         style={{
           ...cellStyle(v),
-          ...(realDay(d) && scale.m == null ? { outline: "1px solid rgba(255,255,255,.4)" } : {}),
+          ...(realDay(d) && scale.m == null
+            ? { outline: "1px solid rgba(255,255,255,.4)" }
+            : {}),
         }}
         title={label}
         onClick={() => {
-          if (!realDay(d)) return;
-          if (scale.m == null) {
-            setScale({ m: new Date(Y, 0, 1 + d).getMonth(), d: null });
-          } else if (scale.d == null) {
-            setScale({ m: scale.m, d });
-          }
+          if (realDay(d)) goDay(d);
         }}
         onMouseEnter={() => setHover(label)}
         onMouseLeave={() => setHover(null)}
@@ -201,15 +213,13 @@ export default function BalconyHeatmap({ rows }: { rows: Row[] }) {
         }}
         title={label}
         onClick={() => {
-          if (!realDay(d)) return;
-          setScale({ m: new Date(Y, 0, 1 + d).getMonth(), d: null });
+          if (realDay(d)) goDay(d);
         }}
         onMouseEnter={() => setHover(label)}
         onMouseLeave={() => setHover(null)}
       />
     );
   };
-
 
   return (
     <div>
@@ -246,17 +256,14 @@ export default function BalconyHeatmap({ rows }: { rows: Row[] }) {
         }}
       >
         {scale.m != null && (
-          <a
-            onClick={() => setScale({ m: null, d: null })}
-            style={{ color: "#e8a33d", cursor: "pointer" }}
-          >
+          <a onClick={goYear} style={{ color: "#e8a33d", cursor: "pointer" }}>
             {Y}
           </a>
         )}
         {scale.m != null && <span style={{ color: "#9a9a9a" }}>/</span>}
         {scale.d != null && (
           <a
-            onClick={() => setScale({ m: scale.m, d: null })}
+            onClick={() => goMonth(scale.m!)}
             style={{ color: "#e8a33d", cursor: "pointer" }}
           >
             {MON[scale.m!]}
@@ -334,32 +341,31 @@ export default function BalconyHeatmap({ rows }: { rows: Row[] }) {
             gap: 2,
           }}
         >
-          {Array.from({length: new Date(Y, scale.m! + 1, 0).getDate()}, (_, i) => {
-            const d = Math.floor(
-              (Number(new Date(Y, scale.m!, 1 + i)) -
-                Number(new Date(Y, 0, 1))) /
-                86400000,
-            );
-            return [
-              <div
-                key={`l${i}`}
-                style={{
-                  fontSize: 10,
-                  fontFamily: "ui-monospace, monospace",
-                  color: "#9a9a9a",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "flex-end",
-                  paddingRight: 6,
-                }}
-              >
-                {pad(i + 1)} {MON[scale.m!]}
-              </div>,
-              ...Array.from({length: 24}, (_, h) =>
-                renderCell(d, h, `m${i}-${h}`),
-              ),
-            ];
-          })}
+          {Array.from(
+            {length: new Date(Y, scale.m! + 1, 0).getDate()},
+            (_, i) => {
+              const d = dayNum(scale.m!, i + 1, Y);
+              return [
+                <div
+                  key={`l${i}`}
+                  style={{
+                    fontSize: 10,
+                    fontFamily: "ui-monospace, monospace",
+                    color: "#9a9a9a",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "flex-end",
+                    paddingRight: 6,
+                  }}
+                >
+                  {pad(i + 1)} {MON[scale.m!]}
+                </div>,
+                ...Array.from({length: 24}, (_, h) =>
+                  renderCell(d, h, `m${i}-${h}`),
+                ),
+              ];
+            },
+          )}
         </div>
       ) : (
         <div>
@@ -397,9 +403,7 @@ export default function BalconyHeatmap({ rows }: { rows: Row[] }) {
               <div
                 key={`ml${m}`}
                 onClick={() => {
-                  const mm = monthMean(m);
-                  if (mm == null) return;
-                  setScale({ m, d: null });
+                  if (monthMean(m) != null) goMonth(m);
                 }}
                 style={{
                   fontSize: 10,
@@ -414,13 +418,10 @@ export default function BalconyHeatmap({ rows }: { rows: Row[] }) {
               >
                 {MON[m]}
               </div>,
-              ...Array.from({length: new Date(Y, m + 1, 0).getDate()}, (_, i) => {
-                const d = Math.floor(
-                  (Number(new Date(Y, m, 1 + i)) - Number(new Date(Y, 0, 1))) /
-                    86400000,
-                );
-                return yearCell(d, `y${m}-${i}`);
-              }),
+              ...Array.from(
+                {length: new Date(Y, m + 1, 0).getDate()},
+                (_, i) => yearCell(dayNum(m, i + 1, Y), `y${m}-${i}`),
+              ),
               ...Array.from(
                 {length: 31 - new Date(Y, m + 1, 0).getDate()},
                 (_, i) => <div key={`pad${m}-${i}`} />,
@@ -430,7 +431,14 @@ export default function BalconyHeatmap({ rows }: { rows: Row[] }) {
         </div>
       )}
 
-      <div style={{ display: "flex", gap: 2, marginTop: 12, alignItems: "center" }}>
+      <div
+        style={{
+          display: "flex",
+          gap: 2,
+          marginTop: 12,
+          alignItems: "center",
+        }}
+      >
         <span
           style={{
             fontSize: 10,
