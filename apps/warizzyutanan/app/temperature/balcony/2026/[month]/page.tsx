@@ -1,11 +1,11 @@
 import { Metadata } from "next";
 
-import BalconyHeatmap from "../../../../../../components/BalconyHeatmap";
-import { viewFromSegments } from "../../../../../../components/balconyView";
-import EconChart from "../../../../../../components/EconChart";
-import ToolsBar from "../../../../../../components/ToolsBar";
+import BalconyHeatmap from "../../../../../components/BalconyHeatmap";
+import EconChart from "../../../../../components/EconChart";
+import ToolsBar from "../../../../../components/ToolsBar";
+import { viewFromSegments } from "../../../../../components/balconyView";
 
-import { parseBalconyCsv } from "../../../parseBalconyCsv";
+import { parseBalconyCsv } from "../../parseBalconyCsv";
 
 const csvPath = `/resource/balcony/balcony.csv`;
 
@@ -17,15 +17,15 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function BalconyDayPage({
+export default async function BalconyMonthPage({
   params,
 }: {
-  params: Promise<{ day: string; month: string }>;
+  params: Promise<{ month: string }>;
 }) {
-  const { month, day } = await params;
+  const { month } = await params;
   const rows = await parseBalconyCsv(csvPath);
   const Y = rows.length ? Number(rows[0]!.t.slice(0, 4)) : new Date().getFullYear();
-  const view = viewFromSegments(month, day, Y);
+  const view = viewFromSegments(month, undefined, Y);
 
   const tempPts = rows
     .filter((r) => r.temp != null)
@@ -50,8 +50,8 @@ export default async function BalconyDayPage({
           <ToolsBar
             breadcrumbs={[
               { text: "home", href: "/" },
-              { text: "temperature", href: "/temp" },
-              { text: "balcony", href: "/temp/balcony" },
+              { text: "temperature", href: "/temperature" },
+              { text: "balcony", href: "/temperature/balcony" },
             ]}
           />
         </div>

@@ -16,14 +16,14 @@ export default function TempIndexPage() {
         className="mb-3 lg:mb-2"
         breadcrumbs={[
           { text: "home", href: "/" },
-          { text: "temperature", href: "/temp" },
+          { text: "temperature", href: "/temperature" },
         ]}
       />
       <div>
         <h1>Temperature.</h1>
         <ul>
           <li>
-            <Link href="/temp/balcony">balcony climate</Link>
+            <Link href="/temperature/balcony">balcony climate</Link>
           </li>
         </ul>
       </div>
