@@ -1,11 +1,11 @@
 import { Metadata } from "next";
 
-import BalconyHeatmap from "../../../../components/BalconyHeatmap";
-import { viewFromSegments } from "../../../../components/balconyView";
-import EconChart from "../../../../components/EconChart";
-import ToolsBar from "../../../../components/ToolsBar";
+import BalconyHeatmap from "../../../../../../components/BalconyHeatmap";
+import { viewFromSegments } from "../../../../../../components/balconyView";
+import EconChart from "../../../../../../components/EconChart";
+import ToolsBar from "../../../../../../components/ToolsBar";
 
-import { parseBalconyCsv } from "../../parseBalconyCsv";
+import { parseBalconyCsv } from "../../../parseBalconyCsv";
 
 const csvPath = `/resource/balcony/balcony.csv`;
 
@@ -50,8 +50,8 @@ export default async function BalconyDayPage({
           <ToolsBar
             breadcrumbs={[
               { text: "home", href: "/" },
-              { text: "temperature", href: "/balcony" },
-              { text: "balcony", href: "/balcony" },
+              { text: "temperature", href: "/temp" },
+              { text: "balcony", href: "/temp/balcony" },
             ]}
           />
         </div>

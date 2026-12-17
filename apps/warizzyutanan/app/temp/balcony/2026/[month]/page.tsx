@@ -1,10 +1,11 @@
 import { Metadata } from "next";
 
-import BalconyHeatmap from "../../components/BalconyHeatmap";
-import EconChart from "../../components/EconChart";
-import ToolsBar from "../../components/ToolsBar";
+import BalconyHeatmap from "../../../../../components/BalconyHeatmap";
+import EconChart from "../../../../../components/EconChart";
+import ToolsBar from "../../../../../components/ToolsBar";
+import { viewFromSegments } from "../../../../../components/balconyView";
 
-import { parseBalconyCsv } from "./parseBalconyCsv";
+import { parseBalconyCsv } from "../../parseBalconyCsv";
 
 const csvPath = `/resource/balcony/balcony.csv`;
 
@@ -16,8 +17,15 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function BalconyPage() {
+export default async function BalconyMonthPage({
+  params,
+}: {
+  params: Promise<{ month: string }>;
+}) {
+  const { month } = await params;
   const rows = await parseBalconyCsv(csvPath);
+  const Y = rows.length ? Number(rows[0]!.t.slice(0, 4)) : new Date().getFullYear();
+  const view = viewFromSegments(month, undefined, Y);
 
   const tempPts = rows
     .filter((r) => r.temp != null)
@@ -42,8 +50,8 @@ export default async function BalconyPage() {
           <ToolsBar
             breadcrumbs={[
               { text: "home", href: "/" },
-              { text: "temperature", href: "/balcony" },
-              { text: "balcony", href: "/balcony" },
+              { text: "temperature", href: "/temp" },
+              { text: "balcony", href: "/temp/balcony" },
             ]}
           />
         </div>
@@ -65,8 +73,15 @@ export default async function BalconyPage() {
           readings. Midday peaks above ~40°C are the sensor sitting in direct
           sun, not air temperature.
         </p>
-        <div style={{ border: "1px solid #262626", borderRadius: 8, padding: 14, marginBottom: 16 }}>
-          <BalconyHeatmap rows={rows} view={{ m: null, d: null }} />
+        <div
+          style={{
+            border: "1px solid #262626",
+            borderRadius: 8,
+            padding: 14,
+            marginBottom: 16,
+          }}
+        >
+          <BalconyHeatmap rows={rows} view={view} />
         </div>
         <div
           style={{

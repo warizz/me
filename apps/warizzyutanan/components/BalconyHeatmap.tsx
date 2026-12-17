@@ -125,12 +125,12 @@ export default function BalconyHeatmap({
   const fmtDay = (d: number) =>
     `${new Date(Y, 0, 1 + d).getDate()} ${MON[new Date(Y, 0, 1 + d).getMonth()]}`;
 
-  // URL navigation on drill-down
-  const goYear = () => router.push("/balcony");
-  const goMonth = (m: number) => router.push(`/balcony/${m + 1}`);
+  // URL navigation on drill-down — /temp/balcony/<year>/<month>/<day>
+  const goYear = () => router.push(`/temp/balcony/${Y}`);
+  const goMonth = (m: number) => router.push(`/temp/balcony/${Y}/${m + 1}`);
   const goDay = (d: number) => {
     const dt = new Date(Y, 0, 1 + d);
-    router.push(`/balcony/${dt.getMonth() + 1}/${dt.getDate()}`);
+    router.push(`/temp/balcony/${Y}/${dt.getMonth() + 1}/${dt.getDate()}`);
   };
 
   // dynamic color range over visible days
