@@ -30,7 +30,7 @@ export default function BlogLayout({
       >
         <ToolsBar
           className="mb-3 lg:mb-2"
-          breadcrumbs={[{ text: "home", href: "/" }].concat(breadcrumbs)}
+          breadcrumbs={[{ text: "home", href: "/" }, ...breadcrumbs]}
         />
         {h1}
         {date ? (

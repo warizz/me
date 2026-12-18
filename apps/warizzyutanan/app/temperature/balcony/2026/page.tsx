@@ -2,7 +2,6 @@ import { Metadata } from "next";
 
 import BalconyHeatmap from "../../../../components/BalconyHeatmap";
 import ToolsBar from "../../../../components/ToolsBar";
-
 import { parseBalconyCsv } from "../parseBalconyCsv";
 
 const csvPath = `/resource/balcony/balcony.csv`;
@@ -17,16 +16,17 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function BalconyPage() {
   const rows = await parseBalconyCsv(csvPath);
+  const Y = rows.length
+    ? Number(rows[0]!.t.slice(0, 4))
+    : new Date().getFullYear();
 
-  const temps = rows
-    .map((r) => r.temp)
-    .filter((v): v is number => v != null);
-  const humis = rows
-    .map((r) => r.humi)
-    .filter((v): v is number => v != null);
+  const temps = rows.map((r) => r.temp).filter((v): v is number => v != null);
+  const humis = rows.map((r) => r.humi).filter((v): v is number => v != null);
 
   return (
-    <div style={{ background: "#0d0d0d", minHeight: "100vh", color: "#e6e6e6" }}>
+    <div
+      style={{ background: "#0d0d0d", minHeight: "100vh", color: "#e6e6e6" }}
+    >
       <main style={{ padding: 20, maxWidth: 1200, margin: "0 auto" }}>
         <div style={{ marginBottom: 16 }}>
           <ToolsBar
@@ -34,6 +34,7 @@ export default async function BalconyPage() {
               { text: "home", href: "/" },
               { text: "temperature", href: "/temperature" },
               { text: "balcony", href: "/temperature/balcony" },
+              { text: String(Y) },
             ]}
           />
         </div>
@@ -55,7 +56,14 @@ export default async function BalconyPage() {
           readings. Midday peaks above ~40°C are the sensor sitting in direct
           sun, not air temperature.
         </p>
-        <div style={{ border: "1px solid #262626", borderRadius: 8, padding: 14, marginBottom: 16 }}>
+        <div
+          style={{
+            border: "1px solid #262626",
+            borderRadius: 8,
+            padding: 14,
+            marginBottom: 16,
+          }}
+        >
           <BalconyHeatmap rows={rows} view={{ m: null, d: null }} />
         </div>
         <p

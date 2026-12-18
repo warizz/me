@@ -4,8 +4,22 @@ import BalconyHeatmap from "../../../../../../components/BalconyHeatmap";
 import { viewFromSegments } from "../../../../../../components/balconyView";
 import EconChart from "../../../../../../components/EconChart";
 import ToolsBar from "../../../../../../components/ToolsBar";
-
 import { parseBalconyCsv } from "../../../parseBalconyCsv";
+
+const MON = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
 
 const csvPath = `/resource/balcony/balcony.csv`;
 
@@ -24,7 +38,9 @@ export default async function BalconyDayPage({
 }) {
   const { month, day } = await params;
   const rows = await parseBalconyCsv(csvPath);
-  const Y = rows.length ? Number(rows[0]!.t.slice(0, 4)) : new Date().getFullYear();
+  const Y = rows.length
+    ? Number(rows[0]!.t.slice(0, 4))
+    : new Date().getFullYear();
   const view = viewFromSegments(month, day, Y);
 
   // only the selected day's hours feed the charts
@@ -38,22 +54,30 @@ export default async function BalconyDayPage({
       : rows;
   const tempPts = dayRows
     .filter((r) => r.temp != null)
-    .map((r) => [r.t.slice(11, 16) || `${r.t.slice(11, 13)}:00`, r.temp as number] as [
-      string,
-      number,
-    ]);
+    .map(
+      (r) =>
+        [r.t.slice(11, 16) || `${r.t.slice(11, 13)}:00`, r.temp as number] as [
+          string,
+          number,
+        ],
+    );
   const humiPts = dayRows
     .filter((r) => r.humi != null)
-    .map((r) => [r.t.slice(11, 16) || `${r.t.slice(11, 13)}:00`, r.humi as number] as [
-      string,
-      number,
-    ]);
+    .map(
+      (r) =>
+        [r.t.slice(11, 16) || `${r.t.slice(11, 13)}:00`, r.humi as number] as [
+          string,
+          number,
+        ],
+    );
 
   const temps = tempPts.map(([, v]) => v);
   const humis = humiPts.map(([, v]) => v);
 
   return (
-    <div style={{ background: "#0d0d0d", minHeight: "100vh", color: "#e6e6e6" }}>
+    <div
+      style={{ background: "#0d0d0d", minHeight: "100vh", color: "#e6e6e6" }}
+    >
       <main style={{ padding: 20, maxWidth: 1200, margin: "0 auto" }}>
         <div style={{ marginBottom: 16 }}>
           <ToolsBar
@@ -61,6 +85,15 @@ export default async function BalconyDayPage({
               { text: "home", href: "/" },
               { text: "temperature", href: "/temperature" },
               { text: "balcony", href: "/temperature/balcony" },
+              { text: String(Y), href: `/temperature/balcony/${Y}` },
+              {
+                text: `${MON[view.m!]}`,
+                href: `/temperature/balcony/${Y}/${view.m! + 1}`,
+              },
+              {
+                text: `${Number(day)}`,
+                href: `/temperature/balcony/${Y}/${view.m! + 1}/${Number(day)}`,
+              },
             ]}
           />
         </div>
@@ -99,11 +132,25 @@ export default async function BalconyDayPage({
             gap: 16,
           }}
         >
-          <div style={{ border: "1px solid #262626", borderRadius: 8, padding: 14 }}>
-            <div style={{ fontSize: 13, marginBottom: 8 }}>Temperature (°C)</div>
+          <div
+            style={{
+              border: "1px solid #262626",
+              borderRadius: 8,
+              padding: 14,
+            }}
+          >
+            <div style={{ fontSize: 13, marginBottom: 8 }}>
+              Temperature (°C)
+            </div>
             <EconChart vals={tempPts} color="#f87171" />
           </div>
-          <div style={{ border: "1px solid #262626", borderRadius: 8, padding: 14 }}>
+          <div
+            style={{
+              border: "1px solid #262626",
+              borderRadius: 8,
+              padding: 14,
+            }}
+          >
             <div style={{ fontSize: 13, marginBottom: 8 }}>Humidity (% RH)</div>
             <EconChart vals={humiPts} color="#60a5fa" />
           </div>

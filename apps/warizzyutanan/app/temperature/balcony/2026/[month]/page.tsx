@@ -1,10 +1,24 @@
 import { Metadata } from "next";
 
 import BalconyHeatmap from "../../../../../components/BalconyHeatmap";
-import ToolsBar from "../../../../../components/ToolsBar";
 import { viewFromSegments } from "../../../../../components/balconyView";
-
+import ToolsBar from "../../../../../components/ToolsBar";
 import { parseBalconyCsv } from "../../parseBalconyCsv";
+
+const MON = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
 
 const csvPath = `/resource/balcony/balcony.csv`;
 
@@ -23,18 +37,18 @@ export default async function BalconyMonthPage({
 }) {
   const { month } = await params;
   const rows = await parseBalconyCsv(csvPath);
-  const Y = rows.length ? Number(rows[0]!.t.slice(0, 4)) : new Date().getFullYear();
+  const Y = rows.length
+    ? Number(rows[0]!.t.slice(0, 4))
+    : new Date().getFullYear();
   const view = viewFromSegments(month, undefined, Y);
 
-  const temps = rows
-    .map((r) => r.temp)
-    .filter((v): v is number => v != null);
-  const humis = rows
-    .map((r) => r.humi)
-    .filter((v): v is number => v != null);
+  const temps = rows.map((r) => r.temp).filter((v): v is number => v != null);
+  const humis = rows.map((r) => r.humi).filter((v): v is number => v != null);
 
   return (
-    <div style={{ background: "#0d0d0d", minHeight: "100vh", color: "#e6e6e6" }}>
+    <div
+      style={{ background: "#0d0d0d", minHeight: "100vh", color: "#e6e6e6" }}
+    >
       <main style={{ padding: 20, maxWidth: 1200, margin: "0 auto" }}>
         <div style={{ marginBottom: 16 }}>
           <ToolsBar
@@ -42,6 +56,8 @@ export default async function BalconyMonthPage({
               { text: "home", href: "/" },
               { text: "temperature", href: "/temperature" },
               { text: "balcony", href: "/temperature/balcony" },
+              { text: String(Y), href: `/temperature/balcony/${Y}` },
+              { text: `${MON[view.m!]}` },
             ]}
           />
         </div>

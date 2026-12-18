@@ -11,7 +11,9 @@ export const metadata: Metadata = {
 
 export default function TempIndexPage() {
   return (
-    <div style={{ background: "#0d0d0d", minHeight: "100vh", color: "#e6e6e6" }}>
+    <div
+      style={{ background: "#0d0d0d", minHeight: "100vh", color: "#e6e6e6" }}
+    >
       <main style={{ padding: 20, maxWidth: 1200, margin: "0 auto" }}>
         <div style={{ marginBottom: 16 }}>
           <ToolsBar
