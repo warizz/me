@@ -28,6 +28,7 @@ const TOOLS = [
   { url: "/compress", title: "compress images" },
   { url: "/thai-econ", title: "thai economy dashboard" },
   { url: "/daylight", title: "daylight chart" },
+  { url: "/temperature", title: "temperature" },
 ];
 
 export default function Home() {

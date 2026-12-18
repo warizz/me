@@ -3,7 +3,7 @@ import React, { Fragment } from "react";
 
 interface Item {
   text: string;
-  href: string;
+  href?: string;
 }
 
 export type Breadcrumb = Item;
@@ -19,12 +19,16 @@ export default function Breadcrumbs({ list }: Props) {
         if (index + 1 !== list.length) {
           return (
             <Fragment key={index}>
-              <Link
-                href={item.href}
-                className="text-primary hover:underline dark:text-primary-invert"
-              >
-                {item.text}
-              </Link>
+              {item.href ? (
+                <Link
+                  href={item.href}
+                  className="text-primary hover:underline dark:text-primary-invert"
+                >
+                  {item.text}
+                </Link>
+              ) : (
+                <span className="text-black dark:text-white">{item.text}</span>
+              )}
               <span className="text-gray-400 dark:text-gray-500">/</span>
             </Fragment>
           );
