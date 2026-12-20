@@ -114,6 +114,37 @@
   .post-body .plot-tag {
     @apply inline-block mt-1 ml-1 px-2 py-0.5 rounded-full text-xs font-medium align-baseline border border-gray-300 dark:border-gray-700 text-gray-500 dark:text-gray-400;
   }
+  .post-body .thoughts {
+    margin: 8px 0 24px auto;
+    width: fit-content;
+    max-width: 90%;
+    padding: 10px 14px;
+    border-radius: 12px 12px 2px 12px;
+    line-height: 1.55;
+    @apply border border-dashed border-primary/70 dark:border-primary-invert/60 bg-amber-500/10;
+    box-shadow: 4px 4px 0 color-mix(in srgb, var(--color-primary) 35%, transparent);
+  }
+  @media (prefers-color-scheme: dark) {
+    .post-body .thoughts {
+      box-shadow: 4px 4px 0 color-mix(in srgb, var(--color-primary-invert) 35%, transparent);
+    }
+  }
+  .post-body .idtag {
+    @apply font-mono text-[10px] font-bold tracking-wide rounded px-1.5 mr-2 align-baseline border;
+    @apply text-primary dark:text-primary-invert;
+    @apply bg-amber-500/10 border-primary/35 dark:border-primary-invert/40;
+  }
+  .post-body .chat-note {
+    display: block;
+    margin: 6px 0 2px auto;
+    width: fit-content;
+    max-width: 85%;
+    padding: 8px 12px;
+    border-radius: 12px 12px 2px 12px;
+    font-size: 0.9em;
+    line-height: 1.5;
+    @apply border border-dashed border-amber-500/40 bg-amber-500/10;
+  }
 }
 
 /* Grid Performance Optimization: Selective Dimming */
