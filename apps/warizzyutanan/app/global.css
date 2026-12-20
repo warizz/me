@@ -122,12 +122,6 @@
     border-radius: 12px 12px 2px 12px;
     line-height: 1.55;
     @apply border border-dashed border-primary/70 dark:border-primary-invert/60 bg-amber-500/10;
-    box-shadow: 4px 4px 0 color-mix(in srgb, var(--color-primary) 35%, transparent);
-  }
-  @media (prefers-color-scheme: dark) {
-    .post-body .thoughts {
-      box-shadow: 4px 4px 0 color-mix(in srgb, var(--color-primary-invert) 35%, transparent);
-    }
   }
   .post-body .idtag {
     @apply font-mono text-[10px] font-bold tracking-wide rounded px-1.5 mr-2 align-baseline border;
