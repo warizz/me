@@ -1,12 +1,13 @@
 ---
 title: "Thailand Votes for Its Social Security Board"
 startDate: "2026-10-11"
+endDate: "2026-12-08"
 publish: true
 tags:
   - election
   - social-security
   - timecapsule
-tldr: "Second-ever election for the SSO board. A year of scandals — the leaked 'engrave it in your skull' board chat, the old guard's union-machine campaign — ended with turnout quadrupling to ~680,000 and the reformist team sweeping all 14 elected seats (unofficial)."
+tldr: "Second-ever election for the SSO board. A year of scandals — the leaked 'engrave it in your skull' board chat, the old guard's union-machine campaign — ended with turnout quadrupling to ~680,000, the reformist Progressive team winning 13 of 14 seats, and — after a 45-day wait and the disqualification of its top vote-getter — the new board taking office on 8 Dec and voting to livestream its meetings and cap the admin budget."
 ---
 
 Thailand's social security fund — ฿2.8 trillion covering 24 million people — is run by a 21-member board: 7 government, 7 employer representatives, 7 insured-person representatives. Only the 14 employer and insured seats are elected. The first direct election was 2023; this is the second. Candidates run nationwide, voters pick up to 7 names on one side.
@@ -85,6 +86,23 @@ _"ประกันสังคมก้าวหน้า คว้าชั�
 ### Mon 12 Oct — ~88% counted
 
 - 5,053,975 votes counted; employer side 88.28%, insured side 87.55%; Progressive team still sweeping both boards (unofficial) — [PPTV](https://www.pptvhd36.com/news/สังคม/285056)
-- SSO secretary-general: official certification targeted within the year — the 2023 cycle took 70 days, this one has ~4.5× the ballots; complaints window is 7 days after winners are posted — [Thai PBS](https://www.thaipbs.or.th/news/content/570839) · [Bangkok Biz News](https://www.bangkokbiznews.com/economics/labour/1255919)
+- SSO secretary-general: official certification targeted within the year — the 2023 cycle took 70 days, this one has ~4.5× the ballots; complaints window is 7 days after winners are posted — [Thai PBS](https://www.thaipbs.or.th/news/content/558639) · [Bangkok Biz News](https://www.bangkokbiznews.com/economics/labour/1255919)
 
-_Photos: none yet. Updated 12 Oct 2026._
+### Nov — certified, then the winner is disqualified
+
+- Nov 5: SSO certifies the results for all 14 seats — insured-side no. 1 is Thanaphong Chueamuangpan with 906,714 votes; 13 of the 14 seats belong to the Progressive team (Lakshmi Suwannaphakdi, no. 38, the one independent, slips to first runner-up) — [iLaw](https://www.ilaw.or.th/articles/59990)
+- Nov 26: the SSO election committee, meeting 18/2569, rules unanimously that Thanaphong — the top vote-getter — lacks the qualifications to sit: in Aug 2007 his employer fired him code "R5" (dismissed for misconduct) the day after he stole ฿569 of goods from its minimart, and a 2007 court judgement (he confessed) makes it final; his พ.ร.บ.ล้างมลทิน (record-expungement) defence fails because the law erases the punishment, not the fact — so rule 23(8) bars him — [Daily News](https://www.dailynews.co.th/news/6414432/) · [Prachatai](https://prachatai.com/journal/2026/12/119645) · [Bangkok Biz News](https://www.bangkokbiznews.com/politics/1262798)
+- Nov 27: notified of the ruling, told he can appeal to the Administrative Court within 90 days — he and the team say they will — [Bangkok Biz News](https://www.bangkokbiznews.com/politics/1262798) · [Komchadluek](https://www.komchadluek.net/news/politics/626213)
+- The next runner-up is moved up in his place, keeping the Progressive team at 13 of 14 — [Nation TV](https://www.nationtv.tv/news/current-issue/378987137)
+
+### Fri 4 Dec — appointed, after 45 days
+
+- Labour Minister Chulapan Amornwiwat signs the appointment of all 14 members — effect immediate, "start working today" — and publicly says the disqualification changes one seat, not the tripartite balance, and that this is his last statement on the election — [Thai PBS](https://www.thaipbs.or.th/news/content/573764) · [Matichon](https://www.matichon.co.th/local/quality-life/news_6003134) · [Nation TV](https://www.nationtv.tv/news/current-issue/378987137)
+
+### Tue 8 Dec — the board starts work
+
+- First meeting of the 15th board, 9:30 at SSO HQ Nonthaburi: the Progressive members (11 present, led by Sassatham) refuse to sit in the room while the Labour Minister — a party leader — delivers "policy" to the board, saying a party chief handing directives to an elected board is "not the usual practice"; he waits 70 minutes, gives his policy to the press instead — "their actions are very childish… I will not act like that", "don't burn your own house down" — and walks out; the team enters as he leaves — [Thai PBS](https://www.thaipbs.or.th/news/content/573901) · [Prachatai](https://prachatai.com/journal/2026/12/119727) · [Komchadluek](https://www.komchadluek.net/news/politics/626660)
+- The 5-hour meeting then delivers the campaign's first-7-days promises: board and subcommittee meetings to be livestreamed on SSO's Facebook/YouTube from the next meeting (15–22 Dec), meeting minutes published weekly, the admin budget capped at ≤3% of annual contributions (~฿8.1bn of a possible ~฿27bn), the IT budget proposal (฿4.3bn total, ฿1.9bn salaries approved, executive bonuses deferred) sent to the budget subcommittee — [The Active](https://theactive.thaipbs.or.th/news/welfare-20261208) · [The Standard](https://thestandard.co/social-security-board-live-streaming-budget/) · [TheCoverage](https://www.thecoverage.info/news/content/12750) · [Hfocus](https://www.hfocus.org/content/2026/12/40553)
+- Sassatham: "The board chose to limit its own power… power that comes from an election is legitimate only when its owners can see every use of it" — [Naewna](https://www.naewna.com/n/politics/242427/)
+
+_Photos: none yet. Updated 21 Dec 2026._
