@@ -37,8 +37,8 @@ importers:
         version: 2.11.14
     optionalDependencies:
       '@next/swc-linux-x64-gnu':
-        specifier: 16.5.1
-        version: 16.5.1
+        specifier: 16.5.2
+        version: 16.5.2
       '@next/swc-linux-x64-musl':
         specifier: 16.4.6
         version: 16.4.6
@@ -466,6 +466,13 @@ packages:
 
   '@next/swc-linux-x64-gnu@16.5.1':
     resolution: {integrity: sha512-YmxdXdsqOhG78kaoU4XWi5nIurt3QMEr4W1lK/e3NSnDVkfN8V7HZezk61omXtB1D4nxrfVv9l39Zd2L+kkzXQ==}
+    engines: {node: '>= 10'}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@next/swc-linux-x64-gnu@16.5.2':
+    resolution: {integrity: sha512-vT0YsV7Q6Jlo5f3ChUAaYsAJQXQu5rxvIFktzmu9lxsnYKODGUT2PYW+LQrIn6MuDG6GF5JqeR71PainF0VmSg==}
     engines: {node: '>= 10'}
     cpu: [x64]
     os: [linux]
@@ -2209,6 +2216,9 @@ snapshots:
     optional: true
 
   '@next/swc-linux-x64-gnu@16.5.1':
+    optional: true
+
+  '@next/swc-linux-x64-gnu@16.5.2':
     optional: true
 
   '@next/swc-linux-x64-musl@16.4.6':
