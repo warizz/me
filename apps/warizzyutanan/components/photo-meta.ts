@@ -1339,6 +1339,63 @@ const photoMeta: Record<
     sizes:
       "(min-width: 1024px) 200px, (min-width: 768px) 688px, calc(100vw - 72px)",
   },
+  "/posts/2026-1221-evangelion-3-0-1-0-2.webp": {
+    w: 500,
+    h: 281,
+    srcset: "/posts/2026-1221-evangelion-3-0-1-0-2.webp 500w",
+    sizes:
+      "(min-width: 1024px) 534px, (min-width: 768px) 688px, calc(100vw - 72px)",
+  },
+  "/posts/2026-1221-evangelion-3-0-1-0-3.webp": {
+    w: 500,
+    h: 281,
+    srcset: "/posts/2026-1221-evangelion-3-0-1-0-3.webp 500w",
+    sizes:
+      "(min-width: 1024px) 534px, (min-width: 768px) 688px, calc(100vw - 72px)",
+  },
+  "/posts/2026-1221-evangelion-3-0-1-0-4.webp": {
+    w: 500,
+    h: 282,
+    srcset: "/posts/2026-1221-evangelion-3-0-1-0-4.webp 500w",
+    sizes:
+      "(min-width: 1024px) 532px, (min-width: 768px) 688px, calc(100vw - 72px)",
+  },
+  "/posts/2026-1221-evangelion-3-0-1-0-5.webp": {
+    w: 499,
+    h: 281,
+    srcset: "/posts/2026-1221-evangelion-3-0-1-0-5.webp 499w",
+    sizes:
+      "(min-width: 1024px) 533px, (min-width: 768px) 688px, calc(100vw - 72px)",
+  },
+  "/posts/2026-1221-evangelion-3-0-1-0-6.webp": {
+    w: 499,
+    h: 281,
+    srcset: "/posts/2026-1221-evangelion-3-0-1-0-6.webp 499w",
+    sizes:
+      "(min-width: 1024px) 533px, (min-width: 768px) 688px, calc(100vw - 72px)",
+  },
+  "/posts/2026-1221-evangelion-3-0-1-0-7.webp": {
+    w: 500,
+    h: 281,
+    srcset: "/posts/2026-1221-evangelion-3-0-1-0-7.webp 500w",
+    sizes:
+      "(min-width: 1024px) 534px, (min-width: 768px) 688px, calc(100vw - 72px)",
+  },
+  "/posts/2026-1221-evangelion-3-0-1-0-8.webp": {
+    w: 500,
+    h: 281,
+    srcset: "/posts/2026-1221-evangelion-3-0-1-0-8.webp 500w",
+    sizes:
+      "(min-width: 1024px) 534px, (min-width: 768px) 688px, calc(100vw - 72px)",
+  },
+  "/posts/2026-1221-evangelion-3-0-1-0.webp": {
+    w: 1280,
+    h: 1920,
+    srcset:
+      "/posts/2026-1221-evangelion-3-0-1-0.640w.webp 640w, /posts/2026-1221-evangelion-3-0-1-0.960w.webp 960w, /posts/2026-1221-evangelion-3-0-1-0.webp 1280w",
+    sizes:
+      "(min-width: 1024px) 200px, (min-width: 768px) 688px, calc(100vw - 72px)",
+  },
   "/posts/how-to-live-like-your-cat-thai-cover.webp": {
     w: 600,
     h: 871,
