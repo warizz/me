@@ -1404,6 +1404,46 @@ const photoMeta: Record<
     sizes:
       "(min-width: 1024px) 200px, (min-width: 768px) 688px, calc(100vw - 72px)",
   },
+  "/posts/2026-1224-all-you-need-is-kill-2.webp": {
+    w: 1280,
+    h: 719,
+    srcset:
+      "/posts/2026-1224-all-you-need-is-kill-2.640w.webp 640w, /posts/2026-1224-all-you-need-is-kill-2.960w.webp 960w, /posts/2026-1224-all-you-need-is-kill-2.webp 1280w",
+    sizes:
+      "(min-width: 1024px) 534px, (min-width: 768px) 688px, calc(100vw - 72px)",
+  },
+  "/posts/2026-1224-all-you-need-is-kill-3.webp": {
+    w: 1280,
+    h: 720,
+    srcset:
+      "/posts/2026-1224-all-you-need-is-kill-3.640w.webp 640w, /posts/2026-1224-all-you-need-is-kill-3.960w.webp 960w, /posts/2026-1224-all-you-need-is-kill-3.webp 1280w",
+    sizes:
+      "(min-width: 1024px) 533px, (min-width: 768px) 688px, calc(100vw - 72px)",
+  },
+  "/posts/2026-1224-all-you-need-is-kill-4.webp": {
+    w: 1280,
+    h: 720,
+    srcset:
+      "/posts/2026-1224-all-you-need-is-kill-4.640w.webp 640w, /posts/2026-1224-all-you-need-is-kill-4.960w.webp 960w, /posts/2026-1224-all-you-need-is-kill-4.webp 1280w",
+    sizes:
+      "(min-width: 1024px) 533px, (min-width: 768px) 688px, calc(100vw - 72px)",
+  },
+  "/posts/2026-1224-all-you-need-is-kill-5.webp": {
+    w: 1280,
+    h: 720,
+    srcset:
+      "/posts/2026-1224-all-you-need-is-kill-5.640w.webp 640w, /posts/2026-1224-all-you-need-is-kill-5.960w.webp 960w, /posts/2026-1224-all-you-need-is-kill-5.webp 1280w",
+    sizes:
+      "(min-width: 1024px) 533px, (min-width: 768px) 688px, calc(100vw - 72px)",
+  },
+  "/posts/2026-1224-all-you-need-is-kill.webp": {
+    w: 1000,
+    h: 1500,
+    srcset:
+      "/posts/2026-1224-all-you-need-is-kill.640w.webp 640w, /posts/2026-1224-all-you-need-is-kill.960w.webp 960w, /posts/2026-1224-all-you-need-is-kill.webp 1000w",
+    sizes:
+      "(min-width: 1024px) 200px, (min-width: 768px) 688px, calc(100vw - 72px)",
+  },
   "/posts/how-to-live-like-your-cat-thai-cover.webp": {
     w: 600,
     h: 871,
