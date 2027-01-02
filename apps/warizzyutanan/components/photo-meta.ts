@@ -1444,6 +1444,78 @@ const photoMeta: Record<
     sizes:
       "(min-width: 1024px) 200px, (min-width: 768px) 688px, calc(100vw - 72px)",
   },
+  "/posts/2026-1228-the-further-mis-adventures-of-cliff-booth-1.webp": {
+    w: 960,
+    h: 542,
+    srcset:
+      "/posts/2026-1228-the-further-mis-adventures-of-cliff-booth-1.640w.webp 640w, /posts/2026-1228-the-further-mis-adventures-of-cliff-booth-1.webp 960w",
+    sizes:
+      "(min-width: 1024px) 531px, (min-width: 768px) 688px, calc(100vw - 72px)",
+  },
+  "/posts/2026-1228-the-further-mis-adventures-of-cliff-booth-2.webp": {
+    w: 960,
+    h: 542,
+    srcset:
+      "/posts/2026-1228-the-further-mis-adventures-of-cliff-booth-2.640w.webp 640w, /posts/2026-1228-the-further-mis-adventures-of-cliff-booth-2.webp 960w",
+    sizes:
+      "(min-width: 1024px) 531px, (min-width: 768px) 688px, calc(100vw - 72px)",
+  },
+  "/posts/2026-1228-the-further-mis-adventures-of-cliff-booth-3.webp": {
+    w: 960,
+    h: 542,
+    srcset:
+      "/posts/2026-1228-the-further-mis-adventures-of-cliff-booth-3.640w.webp 640w, /posts/2026-1228-the-further-mis-adventures-of-cliff-booth-3.webp 960w",
+    sizes:
+      "(min-width: 1024px) 531px, (min-width: 768px) 688px, calc(100vw - 72px)",
+  },
+  "/posts/2026-1228-the-further-mis-adventures-of-cliff-booth-4.webp": {
+    w: 960,
+    h: 542,
+    srcset:
+      "/posts/2026-1228-the-further-mis-adventures-of-cliff-booth-4.640w.webp 640w, /posts/2026-1228-the-further-mis-adventures-of-cliff-booth-4.webp 960w",
+    sizes:
+      "(min-width: 1024px) 531px, (min-width: 768px) 688px, calc(100vw - 72px)",
+  },
+  "/posts/2026-1228-the-further-mis-adventures-of-cliff-booth-5.webp": {
+    w: 960,
+    h: 542,
+    srcset:
+      "/posts/2026-1228-the-further-mis-adventures-of-cliff-booth-5.640w.webp 640w, /posts/2026-1228-the-further-mis-adventures-of-cliff-booth-5.webp 960w",
+    sizes:
+      "(min-width: 1024px) 531px, (min-width: 768px) 688px, calc(100vw - 72px)",
+  },
+  "/posts/2026-1228-the-further-mis-adventures-of-cliff-booth-6.webp": {
+    w: 960,
+    h: 542,
+    srcset:
+      "/posts/2026-1228-the-further-mis-adventures-of-cliff-booth-6.640w.webp 640w, /posts/2026-1228-the-further-mis-adventures-of-cliff-booth-6.webp 960w",
+    sizes:
+      "(min-width: 1024px) 531px, (min-width: 768px) 688px, calc(100vw - 72px)",
+  },
+  "/posts/2026-1228-the-further-mis-adventures-of-cliff-booth-7.webp": {
+    w: 960,
+    h: 542,
+    srcset:
+      "/posts/2026-1228-the-further-mis-adventures-of-cliff-booth-7.640w.webp 640w, /posts/2026-1228-the-further-mis-adventures-of-cliff-booth-7.webp 960w",
+    sizes:
+      "(min-width: 1024px) 531px, (min-width: 768px) 688px, calc(100vw - 72px)",
+  },
+  "/posts/2026-1228-the-further-mis-adventures-of-cliff-booth.webp": {
+    w: 480,
+    h: 720,
+    srcset:
+      "/posts/2026-1228-the-further-mis-adventures-of-cliff-booth.webp 480w",
+    sizes:
+      "(min-width: 1024px) 200px, (min-width: 768px) 688px, calc(100vw - 72px)",
+  },
+  "/posts/2027-0101-hope.webp": {
+    w: 1280,
+    h: 1920,
+    srcset:
+      "/posts/2027-0101-hope.640w.webp 640w, /posts/2027-0101-hope.960w.webp 960w, /posts/2027-0101-hope.webp 1280w",
+    sizes:
+      "(min-width: 1024px) 200px, (min-width: 768px) 688px, calc(100vw - 72px)",
+  },
   "/posts/how-to-live-like-your-cat-thai-cover.webp": {
     w: 600,
     h: 871,
