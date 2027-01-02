@@ -14,9 +14,9 @@
     "dev": "next dev -p 3000",
     "lint": "oxlint app components",
     "start": "next start -p 3000",
-    "gen-sitemap": "ts-node -O '{\"module\": \"commonjs\"}' gen-sitemap.ts",
+    "gen-sitemap": "tsx gen-sitemap.ts",
     "gen-econ-data": "tsx gen-econ-data.ts",
-    "gen-photos": "ts-node -O '{\"module\": \"commonjs\"}' gen-photo-variants.ts",
+    "gen-photos": "tsx gen-photo-variants.ts",
     "tsc": "tsc"
   },
   "dependencies": {
@@ -37,7 +37,6 @@
     "recharts": "3.11.3",
     "rehype-raw": "7.0.0",
     "remark-gfm": "4.0.1",
-    "ts-node": "10.9.2",
     "zod": "4.6.7"
   },
   "devDependencies": {
@@ -54,6 +53,7 @@
     "postcss": "8.5.35",
     "tailwindcss": "4.3.4",
     "tsconfig": "workspace:*",
+    "tsx": "4.23.18",
     "typescript": "7.1.2"
   }
 }
